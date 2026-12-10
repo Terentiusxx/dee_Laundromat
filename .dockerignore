@@ -10,3 +10,6 @@ backend/data/
 .env
 .env.*
 design-previews/
+
+.test-deps
+.test-artifacts

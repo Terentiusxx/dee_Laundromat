@@ -1,1 +1,45 @@
-import {PublicLayout,publicStyles as s} from '../components/PublicLayout';export default function Terms(){return <PublicLayout><section className={`${s.pageHero} ${s.container}`}><span className={s.eyebrow}>DRAFT TERMS</span><h1>Terms & Conditions</h1><p>These are temporary terms for the test experience. They are not a substitute for approved business terms and must be replaced before accepting real bookings.</p></section><section className={s.section}><div className={s.container}><p className={s.lead}>The prototype displays illustrative prices and date slots. Orders are stored in a test database, but no pickup, cleaning, delivery or real payment is arranged by the demo. Final service areas, deadlines, prices, refund rules, garment-damage policies and customer obligations will be defined by the operating business.</p></div></section></PublicLayout>}
+import { PublicLayout, publicStyles as s } from "../components/PublicLayout";
+import { business as b } from "../lib/business";
+
+const sections = [
+  {
+    title: "1. Bookings & Scheduling",
+    body: "Pickups, deliveries, and in-store drop-offs operate Monday–Saturday between 8:00 AM and 5:00 PM (WAT). Orders can be cancelled online from My Orders before collection.",
+  },
+  {
+    title: "2. Pricing & Payment",
+    body: "Estimated totals are displayed in Nigerian naira (NGN) during booking. Final garment weights and item counts are verified at collection. Payment is settled via bank transfer or cash on pickup or delivery.",
+  },
+  {
+    title: "3. Garment Care",
+    body: "Please empty all pockets before collection and note any delicate fabrics, loose trim, or specific stain instructions when placing your booking so our team can give your garments the right care.",
+  },
+  {
+    title: "4. Support & Questions",
+    body: `Need help with an order or have feedback on our service? Reach Pressly Laundry at ${b.email}, call ${b.phone}, or message us directly in Support.`,
+  },
+];
+
+export default function TermsPage() {
+  return (
+    <PublicLayout>
+      <section className={`${s.pageHero} ${s.container}`}>
+        <span className={s.eyebrow}>LEGAL</span>
+        <h1>Terms of Service</h1>
+        <p>Key terms governing bookings, garment care, and pickup &amp; delivery with Pressly Laundry.</p>
+      </section>
+      <section className={`${s.section} ${s.sectionBlue}`}>
+        <div className={s.container}>
+          <div className={s.policyStack}>
+            {sections.map((sec) => (
+              <article className={s.policyCard} key={sec.title}>
+                <h2>{sec.title}</h2>
+                <p>{sec.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </PublicLayout>
+  );
+}

@@ -7,15 +7,12 @@ import {
   ArrowLeft, ArrowRight, Eye, EyeOff, Mail, LockKeyhole,
   Truck, Store, ShieldCheck,
 } from "lucide-react";
+import {BrandLogo} from '../components/BrandLogo';
 import styles from "./login.module.css";
 
 function LaundryMark() {
   return (
-    <svg className={styles.brandMark} viewBox="0 0 46 46" fill="none" aria-hidden="true">
-      <path d="M4 15c6-7 12-8 19-3 6 4 11 4 19-2" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
-      <path d="M4 24c6-7 12-8 19-3 6 4 11 4 19-2" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
-      <path d="M4 33c6-7 12-8 19-3 6 4 11 4 19-2" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
-    </svg>
+    <BrandLogo/>
   );
 }
 
@@ -55,12 +52,8 @@ export default function LoginPage() {
   return (
     <main className={styles.page}>
       <section className={styles.formPanel} aria-label="Sign in">
-        <a href="/" className={styles.brand} aria-label="Dee’s Laundromat home">
+        <a href="/" className={styles.brand} aria-label="Pressly Laundry home">
           <LaundryMark />
-          <span className={styles.brandWords}>
-            <span className={styles.brandName}>Dee’s Laundromat</span>
-            <span className={styles.brandTagline}>GARMENT CARE, REIMAGINED.</span>
-          </span>
         </a>
 
         <div className={styles.formContent}>
@@ -129,10 +122,10 @@ export default function LoginPage() {
 
           <div className={styles.divider}><span>or continue with</span></div>
           <div className={styles.socialRow}>
-            <button type="button" className={styles.socialButton} disabled title="Google authentication is not configured in this test build">
+            <button type="button" className={styles.socialButton} disabled title="Google sign-in coming soon">
               <GoogleLogo /> Continue with Google
             </button>
-            <button type="button" className={styles.socialButton} disabled title="Apple authentication is not configured in this test build">
+            <button type="button" className={styles.socialButton} disabled title="Apple sign-in coming soon">
               <AppleLogo /> Continue with Apple
             </button>
           </div>
@@ -140,7 +133,7 @@ export default function LoginPage() {
         </div>
       </section>
 
-      <aside className={styles.visualPanel} aria-label="Garment care at Dee’s Laundromat">
+      <aside className={styles.visualPanel} aria-label="Garment care at Pressly Laundry">
         <div className={styles.visualImage} aria-hidden="true" />
         <a className={styles.backHome} href="/"><ArrowLeft size={18} /> Back to Home</a>
         <div className={styles.visualCopy}>

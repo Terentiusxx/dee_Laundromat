@@ -1,3 +1,69 @@
-import {PublicLayout,publicStyles as s} from '../components/PublicLayout';
-const faqs=[['How can I arrange a laundry pickup?','Create an account, select Book a Pickup, choose your services, then select a date and collection window.'],['Can I use an address I have already entered?','Yes. Saved addresses are linked to your account. Your default location is preselected, and you may choose separate pickup and delivery addresses.'],['How are services priced?','Pricing depends on the service: Wash & Fold is priced by weight, while many garment and household services are priced per item. Demo prices are illustrative.'],['Can I pay later?','Yes, Pay Later is an available booking option. Online payment is simulated during testing until a payment provider is integrated.'],['Can I request express care?','The booking system supports standard and express choices. Express availability and turnaround commitments must be confirmed by the operating business.'],['Can I drop off my clothes in store?','Yes, in-store drop-off is part of the booking workflow. Real store locations and hours are still to be supplied.'],['How do I check my order?','Open My Orders from your dashboard, then click View Order to see progress, items, prices and status changes.']];
-export default function FAQ(){return <PublicLayout><section className={`${s.pageHero} ${s.container}`}><span className={s.eyebrow}>HELP CENTER</span><h1>Frequently asked questions.</h1><p>Answers about bookings, payment, tracking and in-store garment care.</p></section><section className={s.section}><div className={s.container} style={{maxWidth:850}}>{faqs.map(([q,a])=><details className={s.faq} key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section></PublicLayout>}
+import Link from "next/link";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import { PublicLayout, publicStyles as s } from "../components/PublicLayout";
+
+const faqs = [
+  [
+    "What services does Pressly Laundry offer?",
+    "We provide professional washing (priced per kg) and crisp steam ironing (priced per item) for everyday clothes, office wear, and household garments across Abuja.",
+  ],
+  [
+    "How much does pickup and delivery cost?",
+    "Scheduled pickup and return delivery across Abuja are completely free (₦0). Simply select your preferred pickup and return windows when booking.",
+  ],
+  [
+    "What are your operating hours and pickup windows?",
+    "We are open Monday–Saturday from 8:00 AM to 5:00 PM (WAT), and closed on Sundays. You can book convenient time windows throughout our operating hours.",
+  ],
+  [
+    "How are my laundry charges calculated?",
+    "You'll see an instant estimate in Nigerian naira while booking. Final garment weight and item counts are verified at collection so you only pay for what we clean.",
+  ],
+  [
+    "How do I pay for my order?",
+    "Pay conveniently via bank transfer or cash on pickup or delivery. Online card and instant transfer checkout are coming soon.",
+  ],
+  [
+    "Can I choose when my clean laundry is returned?",
+    "Yes. During booking you choose both your pickup window and your preferred return delivery date and time window (Monday–Saturday).",
+  ],
+  [
+    "How do I track my laundry order?",
+    "Sign in to your account and open My Orders to follow every stage from collection and cleaning to delivery. You can also message our team directly through Support.",
+  ],
+];
+
+export default function FAQ() {
+  return (
+    <PublicLayout>
+      <section className={`${s.pageHero} ${s.container}`}>
+        <span className={s.eyebrow}>HELP CENTER</span>
+        <h1>Frequently asked questions.</h1>
+        <p>Clear answers about pickups, pricing, turnaround scheduling, and garment care with Pressly Laundry.</p>
+      </section>
+      <section className={`${s.section} ${s.sectionBlue}`}>
+        <div className={s.container} style={{ maxWidth: 880 }}>
+          <div className={s.faqList}>
+            {faqs.map(([q, a]) => (
+              <details className={s.faq} key={q}>
+                <summary>
+                  <span>{q}</span>
+                  <ChevronDown size={18} />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+          <div className={s.actions} style={{ justifyContent: "center", marginTop: 34 }}>
+            <Link className={s.primary} href="/book-a-pickup">
+              Book a Pickup <ArrowRight size={16} />
+            </Link>
+            <Link className={s.secondary} href="/contact">
+              Still have questions? Contact us
+            </Link>
+          </div>
+        </div>
+      </section>
+    </PublicLayout>
+  );
+}

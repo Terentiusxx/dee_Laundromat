@@ -3,6 +3,7 @@ import {useState,useEffect, type ReactNode} from "react";
 import Link from "next/link";
 import {usePathname,useRouter} from "next/navigation";
 import { Bell, CalendarDays, CreditCard, Headphones, House, LogOut, MapPin, Menu, Package, Truck, UserRound, X, ChevronDown } from "lucide-react";
+import {BrandLogo} from '../components/BrandLogo';
 import styles from "./orders.module.css";
 import {api,send,type Profile} from "../lib/api";
 
@@ -17,9 +18,8 @@ const navigation = [
 ];
 
 function Brand() {
-  return <Link href="/dashboard" className={styles.brand} aria-label="Dee's Laundromat dashboard">
-    <svg viewBox="0 0 46 46" fill="none" aria-hidden="true"><path d="M4 15c6-7 12-8 19-3 6 4 11 4 19-2M4 24c6-7 12-8 19-3 6 4 11 4 19-2M4 33c6-7 12-8 19-3 6 4 11 4 19-2" stroke="currentColor" strokeWidth="4.3" strokeLinecap="round" /></svg>
-    <span><strong>Dee’s Laundromat</strong><small>GARMENT CARE, REIMAGINED.</small></span>
+  return <Link href="/dashboard" className={styles.brand} aria-label="Pressly Laundry dashboard">
+    <BrandLogo/>
   </Link>;
 }
 
@@ -49,7 +49,7 @@ export function OrdersShell({children}:{children:ReactNode}) {
         <span className={styles.topbarSpacer}/>
         <div className={styles.topAction}>
           <button className={styles.bell} onClick={()=>{setNotificationsOpen(v=>!v);setProfileOpen(false)}} aria-expanded={notificationsOpen} aria-label="Notifications"><Bell size={20}/><span/></button>
-          {notificationsOpen&&<div className={styles.smallPopover} role="status">Notifications will appear here once your account is connected.</div>}
+          {notificationsOpen&&<div className={styles.smallPopover} role="status">You&apos;re all caught up — order updates will appear here.</div>}
         </div>
         <div className={styles.topAction}>
           <button className={styles.profile} onClick={()=>{setProfileOpen(v=>!v);setNotificationsOpen(false)}} aria-expanded={profileOpen} aria-label="Account menu"><span className={styles.avatar}>{initials}</span><span className={styles.profileName}>{profile?.name||"Account"}</span><ChevronDown size={15}/></button>

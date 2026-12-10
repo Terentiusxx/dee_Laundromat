@@ -1,4 +1,6 @@
-# Dee's Laundromat | Railway deployment
+> Existing production deployment: follow [Pressly release instructions](PRESSLY_RELEASE.md) first. Do not create a new database or import over the existing PostgreSQL service. The original infrastructure setup below is retained for reference.
+
+# Pressly Laundry | Railway deployment
 
 The existing frontend pages are retained from your uploaded project. Backend now supports PostgreSQL. Locally, `docker compose` uses PostgreSQL automatically.
 
