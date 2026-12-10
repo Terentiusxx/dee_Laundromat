@@ -16,7 +16,12 @@ async function handler(request: NextRequest, ctx: {params: Promise<{path: string
   // We accept browser requests only from this frontend origin. The API receives a
   // private-network request and checks the required application-specific header.
   const origin = request.headers.get('origin');
-  if (origin && origin !== request.nextUrl.origin)
+  // Next may normalize nextUrl to an internal hostname behind a proxy.
+  // Compare with the actual HTTP Host; never accept an arbitrary forwarded host.
+  const host = request.headers.get('host');
+  const protocol = request.headers.get('x-forwarded-proto')?.split(',')[0].trim() || request.nextUrl.protocol.replace(':', '');
+  const publicOrigin = `${protocol}://${host}`;
+  if (origin && origin !== publicOrigin)
     return new Response('Origin not allowed', {status: 403});
   // Do not forward the browser Origin header to the internal API.
   try {

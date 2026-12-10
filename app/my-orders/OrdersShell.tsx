@@ -3,6 +3,7 @@ import {useState,useEffect, type ReactNode} from "react";
 import Link from "next/link";
 import {usePathname,useRouter} from "next/navigation";
 import { Bell, CalendarDays, CreditCard, Headphones, House, LogOut, MapPin, Menu, Package, Truck, UserRound, X, ChevronDown } from "lucide-react";
+import {BrandLogo} from '../components/BrandLogo';
 import styles from "./orders.module.css";
 import {api,send,type Profile} from "../lib/api";
 
@@ -17,9 +18,9 @@ const navigation = [
 ];
 
 function Brand() {
-  return <Link href="/dashboard" className={styles.brand} aria-label="Dee's Laundromat dashboard">
-    <svg viewBox="0 0 46 46" fill="none" aria-hidden="true"><path d="M4 15c6-7 12-8 19-3 6 4 11 4 19-2M4 24c6-7 12-8 19-3 6 4 11 4 19-2M4 33c6-7 12-8 19-3 6 4 11 4 19-2" stroke="currentColor" strokeWidth="4.3" strokeLinecap="round" /></svg>
-    <span><strong>Dee’s Laundromat</strong><small>GARMENT CARE, REIMAGINED.</small></span>
+  return <Link href="/dashboard" className={styles.brand} aria-label="Pressly Laundry dashboard">
+    <BrandLogo/>
+    <span><small>GARMENT CARE, REIMAGINED.</small></span>
   </Link>;
 }
 

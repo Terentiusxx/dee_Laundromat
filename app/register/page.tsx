@@ -5,31 +5,23 @@ import {useRouter} from "next/navigation";
 import {send,type Profile} from "../lib/api";
 import Link from "next/link";
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, Phone, UserRound } from "lucide-react";
+import {BrandLogo} from '../components/BrandLogo';
 import styles from "./register.module.css";
 
 
 function LaundryMark() {
   return (
-    <svg className={styles.brandMark} viewBox="0 0 46 46" fill="none" aria-hidden="true">
-      <path d="M4 15c6-7 12-8 19-3 6 4 11 4 19-2" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
-      <path d="M4 24c6-7 12-8 19-3 6 4 11 4 19-2" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
-      <path d="M4 33c6-7 12-8 19-3 6 4 11 4 19-2" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
-    </svg>
+    <BrandLogo/>
   );
 }
 
-const countries = [
-  { code: "+233", name: "Ghana", flag: "🇬🇭" },
-  { code: "+228", name: "Togo", flag: "🇹🇬" },
-  { code: "+234", name: "Nigeria", flag: "🇳🇬" },
-  { code: "+225", name: "Côte d’Ivoire", flag: "🇨🇮" },
-];
+const countries = [{code: "+234", name: "Nigeria", flag: "🇳🇬"}];
 
 export default function RegisterPage() {
   const router=useRouter();const [busy,setBusy]=useState(false);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
-  const [countryCode, setCountryCode] = useState("+233");
+  const [countryCode, setCountryCode] = useState("+234");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -51,10 +43,10 @@ export default function RegisterPage() {
     <main className={styles.page}>
       <section className={styles.formPanel} aria-label="Create your account">
         <header className={styles.header}>
-          <Link href="/" className={styles.brand} aria-label="Dee’s Laundromat homepage">
+          <Link href="/" className={styles.brand} aria-label="Pressly Laundry homepage">
             <LaundryMark />
             <span className={styles.brandWords}>
-              <span className={styles.brandName}>Dee’s Laundromat</span>
+
               <span className={styles.brandTagline}>GARMENT CARE, REIMAGINED.</span>
             </span>
           </Link>
@@ -63,7 +55,7 @@ export default function RegisterPage() {
 
         <div className={styles.formContent}>
           <p className={styles.eyebrow}>CREATE YOUR ACCOUNT</p>
-          <h1 className={styles.heading}>Join Dee’s Laundromat.</h1>
+          <h1 className={styles.heading}>Join Pressly Laundry.</h1>
           <p className={styles.intro}>Create an account to book a pickup, manage your orders, and enjoy a cleaner, easier laundry experience.</p>
 
           <form className={styles.form} onSubmit={handleSubmit} noValidate>

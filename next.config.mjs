@@ -1,19 +1,9 @@
-/** @type {import('next').NextConfig} */
+﻿/** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-
-  async rewrites() {
-    const apiOrigin =
-      process.env.API_INTERNAL_ORIGIN ||
-      "http://api.railway.internal:8080";
-
-    return [
-      {
-        source: "/api/:path*",
-        destination: `${apiOrigin}/api/:path*`,
-      },
-    ];
-  },
+  // app/api/[...path]/route.ts forwards to API_INTERNAL_ORIGIN at runtime.
+  // A build-time rewrite here overrides that route and bakes deployment hosts
+  // into the image, breaking local previews and custom-domain releases.
 };
 
 export default nextConfig;

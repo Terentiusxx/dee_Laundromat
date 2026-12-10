@@ -1,4 +1,4 @@
-/* Dee's Laundromat — Customer Dashboard
+/* Pressly Laundry — Customer Dashboard
    Designed to match the approved concept at 1536×1024 while remaining responsive.
    Data and payment methods are sample content only. */
 .shell{--ink:#112944;--navy:#20364d;--blue:#075b9e;--muted:#687b90;--line:#e2eaf0;--mist:#e7f2fc;--surface:#fff;--bg:#f5f8fc;display:flex;min-height:100dvh;color:var(--ink);background:var(--bg);font-family:'Manrope',Arial,sans-serif;font-size:14px}
