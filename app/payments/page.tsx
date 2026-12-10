@@ -16,6 +16,6 @@ export default function PaymentMethods(){
  <div className={styles.cardActions}>{m.isDefault?<span style={{color:'#278465',fontSize:12}}>Default at checkout</span>:<button className={styles.secondary} style={{fontSize:12,minHeight:36}} onClick={()=>void run(()=>send(`/payment-methods/${m.id}/default`,'POST'))}>Set as Default</button>}<span style={{flex:1}}/><button className={styles.textButton} style={{color:'#c83d50'}} onClick={()=>{if(confirm('Remove this payment method?'))void run(()=>send(`/payment-methods/${m.id}`,'DELETE'));}}><Trash2 size={16}/> Remove</button></div>
  </article>)}</div>}
  {message&&<p role="status" className={styles.success}>{message}</p>}
- <div className={styles.note} style={{marginTop:24}}><ShieldCheck size={21}/><span><strong>Test payment aliases only.</strong> The demo stores brand, last four digits and optional provider—never actual card numbers or PINs. Real online payments require a payment gateway. Pay Later is available at checkout.</span></div>
+ <div className={styles.note} style={{marginTop:24}}><ShieldCheck size={21}/><span><strong>Pay on Pickup or Delivery is active.</strong> Online card and instant transfer checkout are launching soon. Saved payment preferences here will be ready when online checkout goes live.</span></div>
  </div></OrdersShell>;
 }

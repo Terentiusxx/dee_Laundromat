@@ -38,8 +38,22 @@ ALLOWED_ORIGINS = {
     if s.strip()
 }
 SERVICE_SEED = [
-    ('wash', 'Washing', 'Washing service.', 0, 'kg', '/images/order-1.webp'),
-    ('iron', 'Ironing', 'Ironing service.', 0, 'item', '/images/order-3.webp'),
+    (
+        'wash',
+        'Washing',
+        'Thorough wash, dry, and neat fold for everyday garments and household wear.',
+        1500,
+        'kg',
+        '/images/order-1.webp',
+    ),
+    (
+        'iron',
+        'Ironing',
+        'Crisp steam pressing and careful finishing for shirts, trousers, and formal wear.',
+        500,
+        'item',
+        '/images/order-3.webp',
+    ),
 ]
 SLOTS = configured_slots()
 SCHEMA = """
@@ -248,9 +262,10 @@ def init_db():
             columns = {r[1] for r in c.execute('PRAGMA table_info(services)')}
             if 'price_configured' not in columns:
                 c.executescript((ROOT / 'backend/migrations/002_pressly.sql').read_text())
+            c.executescript((ROOT / 'backend/migrations/003_pressly_defaults.sql').read_text())
         for s in SERVICE_SEED:
             c.execute(
-                "INSERT INTO services(id,name,description,rate,unit,image) VALUES (?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING",
+                "INSERT INTO services(id,name,description,rate,unit,image,price_configured) VALUES (?,?,?,?,?,?,1) ON CONFLICT(id) DO NOTHING",
                 s,
             )
         if DEMO:
@@ -285,8 +300,8 @@ def init_db():
                     seeds = [
                         (
                             "Home",
-                            "House 12, Greenland Avenue",
-                            "East Legon, Abuja",
+                            "House 12, Adetokunbo Ademola Crescent",
+                            "Wuse II, Abuja",
                             "Federal Capital Territory",
                             phone,
                             "Please call at the gate",
@@ -294,17 +309,17 @@ def init_db():
                         ),
                         (
                             "Office",
-                            "Business Centre, Liberation Road",
-                            "Airport City, Abuja",
+                            "Suite 4B, 3rd Avenue Plaza",
+                            "Gwarinpa, Abuja",
                             "Federal Capital Territory",
                             phone,
                             "Reception desk",
                             0,
                         ),
                         (
-                            "University",
-                            "Campus Reception",
-                            "Oyarifa, Abuja",
+                            "Estate",
+                            "Plot 8, Lavisa Court",
+                            "Galadimawa, Abuja",
                             "Federal Capital Territory",
                             phone,
                             "Call on arrival",
@@ -319,7 +334,6 @@ def init_db():
                     for pm in [
                         ("visa", "4242", "08/28", None, 1),
                         ("mastercard", "5578", "05/28", None, 0),
-                        ("momo", "8901", None, "MTN MoMo", 0),
                     ]:
                         c.execute(
                             "INSERT INTO payment_methods(user_id,kind,last4,expiry,provider,is_default,created_at) VALUES (?,?,?,?,?,?,?)",
@@ -335,8 +349,13 @@ def init_db():
                         ),
                     )
                     # Sample order with status events and actual server-side records.
-                    today = (local_today() + timedelta(days=1)).isoformat()
-                    ref = "DL-DEMO-001"
+                    pickup_day = local_today() + timedelta(days=1)
+                    if pickup_day.weekday() == 6:
+                        pickup_day += timedelta(days=1)
+                    delivery_day = pickup_day + timedelta(days=2)
+                    if delivery_day.weekday() == 6:
+                        delivery_day += timedelta(days=1)
+                    ref = "PL-DEMO-001"
                     address = c.execute(
                         "SELECT * FROM addresses WHERE user_id=? AND is_default=1",
                         (uid,),
@@ -350,16 +369,16 @@ def init_db():
                             uid,
                             "pickup",
                             "cleaning",
-                            today,
-                            "Demo window (historical)",
+                            pickup_day.isoformat(),
+                            SLOTS[0] if SLOTS else "10:00-12:00",
                             address["id"],
                             address["id"],
                             snapshot,
                             snapshot,
                             phone,
                             "standard",
-                            60,
-                            60,
+                            7500,
+                            7500,
                             "later",
                             "unpaid",
                             utcnow(),
@@ -367,13 +386,17 @@ def init_db():
                         ),
                     )
                     c.execute(
+                        "UPDATE orders SET currency='NGN', delivery_date=?, delivery_slot=?, delivery_fee=0 WHERE id=?",
+                        (delivery_day.isoformat(), SLOTS[-1] if SLOTS else "14:00-16:00", oid),
+                    )
+                    c.execute(
                         "INSERT INTO order_items(order_id,service_id,title,qty,unit,unit_rate,total) VALUES(?,?,?,?,?,?,?)",
-                        (oid, "wash", "Wash & Fold", 5, "kg", 12, 60),
+                        (oid, "wash", "Washing", 5, "kg", 1500, 7500),
                     )
                     for evt in ["booked", "collected", "cleaning"]:
                         c.execute(
                             "INSERT INTO order_events(order_id,status,note,created_at) VALUES(?,?,?,?)",
-                            (oid, evt, "Sample tracking event", utcnow()),
+                            (oid, evt, "Order status updated", utcnow()),
                         )
 
 
@@ -897,7 +920,8 @@ def availability(
                 (day,),
             )
         )
-    return [{"slot": s, "available": counts.get(s, 0) < 10} for s in SLOTS]
+    slots = configured_slots()
+    return [{"slot": s, "available": counts.get(s, 0) < 10} for s in slots]
 
 
 class OrderItemIn(BaseModel):
@@ -1006,7 +1030,8 @@ def create_order(data: OrderIn, user=Depends(whoami)):
         raise HTTPException(400, "Choose a date within 45 days")
     if chosen.weekday() == 6:
         raise HTTPException(400, "Sunday is closed")
-    if data.pickupSlot not in SLOTS:
+    slots = configured_slots()
+    if data.pickupSlot not in slots:
         raise HTTPException(400, "Choose an available slot")
     require_pay_later(data.paymentChoice)
     if data.method == 'pickup':
@@ -1016,7 +1041,7 @@ def create_order(data: OrderIn, user=Depends(whoami)):
             raise HTTPException(400, 'Choose a delivery date')
         if not chosen <= delivery <= local_today() + timedelta(days=45) or delivery.weekday() == 6:
             raise HTTPException(400, 'Choose a delivery date after pickup, within 45 days, excluding Sunday')
-        if data.deliverySlot not in SLOTS:
+        if data.deliverySlot not in slots:
             raise HTTPException(400, 'Choose a configured delivery window')
         if delivery == chosen and data.deliverySlot.split('-')[0] < data.pickupSlot.split('-')[1]:
             raise HTTPException(400, 'Delivery must follow the pickup window')
@@ -1535,17 +1560,18 @@ def admin_inquiries(admin=Depends(admin_only)):
 
 @app.get('/api/setup')
 def setup_status():
+    slots = configured_slots()
     with connection() as c:
         pending = [r['name'] for r in c.execute('SELECT name FROM services WHERE is_active=1 AND price_configured=0')]
     blockers = []
     if not booking_approved():
-        blockers.append("Booking awaits approved business terms and turnaround arrangements")
+        blockers.append("Booking is currently paused by administration")
     if pending:
         blockers.append('Service pricing requires configuration: ' + ', '.join(pending))
-    if not SLOTS:
-        blockers.append('Pickup and delivery windows await confirmation')
+    if not slots:
+        blockers.append('Pickup and delivery windows await configuration')
     if not pay_later_enabled():
-        blockers.append('Pay-later terms await confirmation')
-    return {'bookingEnabled': not blockers, 'blockers': blockers, 'slots': SLOTS,
+        blockers.append('Pay-later option is currently disabled')
+    return {'bookingEnabled': not blockers, 'blockers': blockers, 'slots': slots,
             'currency': 'NGN', 'deliveryFee': delivery_fee(), 'payLaterEnabled': pay_later_enabled(),
             'onlinePaymentsEnabled': False, 'notifications': notification_status()}

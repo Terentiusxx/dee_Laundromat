@@ -54,10 +54,6 @@ export default function LoginPage() {
       <section className={styles.formPanel} aria-label="Sign in">
         <a href="/" className={styles.brand} aria-label="Pressly Laundry home">
           <LaundryMark />
-          <span className={styles.brandWords}>
-
-            <span className={styles.brandTagline}>GARMENT CARE, REIMAGINED.</span>
-          </span>
         </a>
 
         <div className={styles.formContent}>
@@ -126,10 +122,10 @@ export default function LoginPage() {
 
           <div className={styles.divider}><span>or continue with</span></div>
           <div className={styles.socialRow}>
-            <button type="button" className={styles.socialButton} disabled title="Google authentication is not configured in this test build">
+            <button type="button" className={styles.socialButton} disabled title="Google sign-in coming soon">
               <GoogleLogo /> Continue with Google
             </button>
-            <button type="button" className={styles.socialButton} disabled title="Apple authentication is not configured in this test build">
+            <button type="button" className={styles.socialButton} disabled title="Apple sign-in coming soon">
               <AppleLogo /> Continue with Apple
             </button>
           </div>

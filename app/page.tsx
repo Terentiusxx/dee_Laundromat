@@ -5,17 +5,17 @@ import {ArrowRight, Truck, ShieldCheck, Zap, Leaf, Shirt, Sparkles, Layers3, Bed
 import styles from './home.module.css';
 
 const services = [
-  {title:'Washing',desc:'Washing services in Abuja.',image:'/images/home-everyday.webp',Icon:Shirt},
-  {title:'Ironing',desc:'Ironing for your garments.',image:'/images/order-3.webp',Icon:Sparkles},
+  {title:'Washing',desc:'Thorough wash, dry, and neat fold for everyday garments and household wear.',image:'/images/home-everyday.webp',Icon:Shirt},
+  {title:'Ironing',desc:'Crisp steam pressing and careful finishing for shirts, trousers, and formal wear.',image:'/images/order-3.webp',Icon:Sparkles},
 ];
 const faqs = [
-  {q:'Where do you offer pickup and delivery?',a:'Across Abuja. Pickup and delivery are currently free and require scheduling. Confirmed windows will appear when configured.'},
-  {q:'What services do you offer?',a:'Washing and ironing. Prices are awaiting confirmation.'},
-  {q:'How long will my laundry take?',a:'Turnaround times are awaiting confirmation. Please contact our team.'},
-  {q:'When are you open?',a:'Monday–Saturday, 8:00 AM–5:00 PM. Sunday closed. These hours are not pickup or delivery windows.'},
-  {q:'How can I pay?',a:'Online payments are not active. Pay later will be offered only after payment terms are confirmed.'},
+  {q:'Where do you offer pickup and delivery?',a:'We offer free scheduled pickup and delivery across Abuja. Simply choose your preferred collection and return windows during booking.'},
+  {q:'What services do you offer?',a:'We specialize in professional washing (priced per kg) and crisp steam ironing (priced per item). View current rates anytime on our Services & Pricing page.'},
+  {q:'How does scheduling work?',a:'Pick any Monday–Saturday window between 8:00 AM and 5:00 PM (WAT). You select both your pickup window and preferred return delivery window.'},
+  {q:'When are you open?',a:'Pressly Laundry operates Monday–Saturday, 8:00 AM–5:00 PM at Galadimawa District, Abuja. We are closed on Sundays.'},
+  {q:'How can I pay for my laundry?',a:'Pay conveniently via bank transfer or cash on pickup or delivery once final garment counts are confirmed. Online card payments are coming soon.'},
 ];
-function Logo({light=false}:{light?:boolean}){return <Link href="/" className={`${styles.logo} ${light?styles.logoLight:''}`} aria-label="Pressly Laundry — Home"><BrandLogo/></Link>}
+function Logo({light=false}:{light?:boolean}){return <Link href="/" className={`${styles.logo} ${light?styles.logoLight:''}`} aria-label="Pressly Laundry — Home"><BrandLogo darkBackground={light}/></Link>}
 export default function HomePage(){return <div className={styles.site}>
   <div className={styles.darkMasthead}>
     <header className={styles.header}>
@@ -48,5 +48,5 @@ export default function HomePage(){return <div className={styles.site}>
     <section className={`${styles.section} ${styles.faqSection}`}><div><p className={styles.sectionKicker}>COMMON QUESTIONS</p><h2>Frequently Asked<br/>Questions</h2><p>Quick answers to the things people ask most often.</p><Link className={styles.textLink} href="/faq">View all FAQs <ArrowRight size={17}/></Link></div><div className={styles.faqList}>{faqs.map(({q,a})=><details key={q} className={styles.faqItem}><summary>{q}<ChevronDown size={19}/></summary><p>{a}</p></details>)}</div></section>
     <section className={styles.finalCta}><div><p className={styles.sectionKicker}>READY FOR A FRESH START?</p><h2>Ready for Fresher, Cleaner Laundry?</h2><p>Book a pickup today and leave the laundry to us.</p><div className={styles.heroActions}><Link className={styles.whiteButton} href="/book-a-pickup">Book a Pickup <ArrowRight size={17}/></Link><Link className={styles.outlineButton} href="/how-it-works">How It Works <ArrowRight size={17}/></Link></div></div><div className={styles.ctaPhoto}/></section>
   </main>
-  <footer className={styles.footer}><div className={styles.footerGrid}><div className={styles.footerBrand}><Logo light/><p>Laundry and garment care with flexible pickup, delivery and in-store service.</p><div className={styles.footerSocials}><a href="https://www.instagram.com/pressly_laundry/" aria-label="Pressly Laundry on Instagram"><Instagram/></a></div></div><div><h3>Quick Links</h3><Link href="/">Home</Link><Link href="/services">Services & Pricing</Link><Link href="/how-it-works">How It Works</Link><Link href="/book-a-pickup">Book a Pickup</Link></div><div><h3>Company</h3><Link href="/about">About Us</Link><Link href="/corporate">For Business</Link><Link href="/faq">FAQ</Link><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Service</Link></div><div><h3>Get in Touch</h3><Link href="/contact"><Mail size={16}/> Contact Us</Link><Link href="/locations"><MapPin size={16}/> Store Locations</Link><BusinessContact/></div></div><div className={styles.footerBottom}><span>© {new Date().getFullYear()} Pressly Laundry. </span><span>GARMENT CARE, REIMAGINED.</span></div></footer>
+  <footer className={styles.footer}><div className={styles.footerGrid}><div className={styles.footerBrand}><Logo light/><p>Laundry and garment care with flexible pickup, delivery and in-store service.</p><div className={styles.footerSocials}><a href="https://www.instagram.com/pressly_laundry/" aria-label="Pressly Laundry on Instagram"><Instagram/></a></div></div><div><h3>Quick Links</h3><Link href="/">Home</Link><Link href="/services">Services & Pricing</Link><Link href="/how-it-works">How It Works</Link><Link href="/book-a-pickup">Book a Pickup</Link></div><div><h3>Company</h3><Link href="/about">About Us</Link><Link href="/corporate">For Business</Link><Link href="/faq">FAQ</Link><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Service</Link></div><div><h3>Get in Touch</h3><Link href="/contact"><Mail size={16}/> Contact Us</Link><Link href="/locations"><MapPin size={16}/> Store Locations</Link><BusinessContact/></div></div><div className={styles.footerBottom}><span>© {new Date().getFullYear()} Pressly Laundry. </span></div></footer>
 </div>}

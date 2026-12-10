@@ -11,7 +11,8 @@
 .navLink {display:flex; align-items:center; gap:20px; min-height:47px; padding:11px 20px; text-decoration:none; border-radius:10px; font-weight:600; font-size:14px; color:#1b3c69; transition:background .15s;}
 .navLink:hover {background:#f1f7fc;}
 .navSelected {background:#e8f3fd; color:#092d57;}
-.logout {margin-top:auto; padding:15px 19px; display:flex; align-items:center; gap:18px; font-size:14px; font-weight:600; color:#143d6f; text-decoration:none;}
+.logout {margin-top:auto; padding:13px 19px; display:flex; align-items:center; gap:18px; font-size:14px; font-weight:600; color:#143d6f; text-decoration:none; background:transparent; border:0; border-radius:10px; width:100%; text-align:left; transition:background .15s;}
+.logout:hover {background:#f1f7fc;}
 .sidebarDismiss,.hamburger,.mobileOverlay {display:none;}
 .workspace {min-width:0; flex:1;}
 .topbar {height:64px; display:flex; align-items:center; justify-content:flex-end; padding:0 31px; border-bottom:1px solid #e7eff6; background:rgba(249,252,255,.96); position:relative; gap:17px;}

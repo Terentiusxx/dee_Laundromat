@@ -17,6 +17,6 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid #4b8cb9; outline-offset: 3px; }
 
 /* The official PNG has transparent margins. Frame the artwork without editing its pixels. */
-.pressly-logo-frame{display:inline-block!important;position:relative;width:clamp(100px,10vw,128px);aspect-ratio:3288/2009;flex-shrink:0;overflow:hidden;background:#fff;border-radius:6px}
+.pressly-logo-frame{display:inline-block!important;position:relative;width:clamp(100px,10vw,128px);aspect-ratio:3288/2009;flex-shrink:0;overflow:hidden}
 .pressly-logo{position:absolute;display:block;width:169.1%!important;max-width:none!important;height:auto!important;left:-34.55%;top:-88.4%}
 .pressly-wordmark{font-family:Georgia,serif;font-size:clamp(18px,2vw,24px);line-height:1.2}

@@ -45,10 +45,6 @@ export default function RegisterPage() {
         <header className={styles.header}>
           <Link href="/" className={styles.brand} aria-label="Pressly Laundry homepage">
             <LaundryMark />
-            <span className={styles.brandWords}>
-
-              <span className={styles.brandTagline}>GARMENT CARE, REIMAGINED.</span>
-            </span>
           </Link>
           <p className={styles.headerLogin}>Already have an account? <Link href="/login">Log in</Link></p>
         </header>

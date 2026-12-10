@@ -20,7 +20,6 @@ const navigation = [
 function Brand() {
   return <Link href="/dashboard" className={styles.brand} aria-label="Pressly Laundry dashboard">
     <BrandLogo/>
-    <span><small>GARMENT CARE, REIMAGINED.</small></span>
   </Link>;
 }
 
@@ -50,7 +49,7 @@ export function OrdersShell({children}:{children:ReactNode}) {
         <span className={styles.topbarSpacer}/>
         <div className={styles.topAction}>
           <button className={styles.bell} onClick={()=>{setNotificationsOpen(v=>!v);setProfileOpen(false)}} aria-expanded={notificationsOpen} aria-label="Notifications"><Bell size={20}/><span/></button>
-          {notificationsOpen&&<div className={styles.smallPopover} role="status">Notifications will appear here once your account is connected.</div>}
+          {notificationsOpen&&<div className={styles.smallPopover} role="status">You&apos;re all caught up — order updates will appear here.</div>}
         </div>
         <div className={styles.topAction}>
           <button className={styles.profile} onClick={()=>{setProfileOpen(v=>!v);setNotificationsOpen(false)}} aria-expanded={profileOpen} aria-label="Account menu"><span className={styles.avatar}>{initials}</span><span className={styles.profileName}>{profile?.name||"Account"}</span><ChevronDown size={15}/></button>

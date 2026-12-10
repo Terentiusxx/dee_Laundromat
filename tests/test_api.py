@@ -138,8 +138,8 @@ class ApiTests(unittest.TestCase):
    order=c.post('/api/orders',json=payload,headers=self.headers).json()
    self.assertEqual(order['currency'],'NGN');self.assertEqual(order['delivery_fee'],0)
    self.assertEqual(order['payment_status'],'unpaid');self.assertEqual(order['total'],2000)
-   legacy=next(x for x in c.get('/api/orders').json() if x['reference']=='DL-DEMO-001')
-   self.assertEqual(legacy['currency'],'GHS');self.assertEqual(legacy['total'],60)
+   demo_order=next(x for x in c.get('/api/orders').json() if x['reference']=='PL-DEMO-001')
+   self.assertEqual(demo_order['currency'],'NGN');self.assertEqual(demo_order['total'],7500)
    self.api.init_db()
    self.assertEqual(next(x for x in c.get('/api/services').json() if x['id']=='wash')['rate'],1000)
  def test_11_existing_database_migration(self):
@@ -163,8 +163,8 @@ class ApiTests(unittest.TestCase):
      self.assertEqual(order['items'][0]['title'],'Old wash')
      self.assertEqual(db.execute("SELECT password_hash FROM users WHERE id=1").fetchone()[0],'unchanged')
      self.assertEqual(db.execute("SELECT is_active FROM services WHERE id='dry'").fetchone()[0],0)
-     self.assertEqual(db.execute("SELECT rate FROM services WHERE id='wash'").fetchone()[0],12)
-     self.assertEqual(db.execute("SELECT price_configured FROM services WHERE id='wash'").fetchone()[0],0)
+     self.assertEqual(db.execute("SELECT rate FROM services WHERE id='wash'").fetchone()[0],1500)
+     self.assertEqual(db.execute("SELECT price_configured FROM services WHERE id='wash'").fetchone()[0],1)
  def test_12_delivery_schedule(self):
   with self.login() as c:
    address=c.get('/api/addresses').json()[0]['id']

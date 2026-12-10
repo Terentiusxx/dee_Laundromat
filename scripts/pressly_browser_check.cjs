@@ -34,7 +34,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   for(const route of ['/dashboard','/my-orders','/saved-addresses','/payments','/account-settings','/support','/book-a-pickup']){
    const text=await visit(route);assert(!text.includes('Application error'),route);
    assert(!await evaluate('document.documentElement.scrollWidth > innerWidth+2'),route+' mobile overflow');
-   if(route==='/book-a-pickup'){assert(text.includes('awaiting configuration'));await shot('booking-390');}
+   if(route==='/book-a-pickup'){assert(text.includes('Online booking opens soon'));await shot('booking-390');}
   }
   assert.equal((await login('admin@pressly.example.com')).status,200);
   const admin=await visit('/admin');assert(admin.includes('Launch configuration'));await shot('admin-390');
